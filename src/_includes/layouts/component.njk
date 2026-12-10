@@ -3,7 +3,9 @@ layout: layouts/core.njk
 ---
 
 {% set lang = lang or 'en' %}
-{% set component = components_docs[component] %}
+{% set componentData = components_docs[component] %}
+{% set component = componentData.docs %}
+{% set componentMeta = componentData.meta %}
 {% set i18n = i18n[lang] %}
 
 {{ content | safe }}
@@ -86,6 +88,17 @@ layout: layouts/core.njk
 </table>
 {% else %}
 <p>{{ i18n.componentPropsNoSlots }}</p>
+{% endif %}
+
+<h2>{{ i18n.history }}</h2>
+{% if componentMeta.history.length > 0 %}
+<ol class="list-disc list-inside">
+  {% for item in componentMeta.history %}
+  <li>{{ item[lang] }}</li>
+  {% endfor %}
+</ol>
+{% else %}
+<p>{{ i18n.componentNoHistory }}</p>
 {% endif %}
 
 {% if fullWidth %}

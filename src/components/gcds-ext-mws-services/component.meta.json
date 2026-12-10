@@ -16,5 +16,11 @@
   "docsPath": {
     "en": "services-and-information",
     "fr": "services-et-renseignements"
-  }
+  },
+  "history": [
+    {
+      "en": "December 2026: Initial implementation of the component",
+      "fr": "Décembre 2026: Implémentation initiale du composant"
+    }
+  ]
 }
