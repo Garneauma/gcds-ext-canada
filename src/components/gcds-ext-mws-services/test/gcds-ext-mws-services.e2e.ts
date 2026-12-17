@@ -115,4 +115,24 @@ test.describe('gcds-ext-mws-services', () => {
 
     await expect(page.locator('gcds-ext-mws-services-item')).toHaveCount(6);
   });
+
+  test('warns when no direct service items are provided', async ({ page }) => {
+    const warnings: string[] = [];
+    page.on('console', message => {
+      if (message.type() === 'warning') warnings.push(message.text());
+    });
+
+    await renderTestPage(page, `
+      <gcds-ext-mws-services id="empty-services" heading="Empty services"></gcds-ext-mws-services>
+      <gcds-ext-mws-services id="populated-services" heading="Services and information">
+        <gcds-ext-mws-services-item heading="Passport" href="#">Apply for a passport</gcds-ext-mws-services-item>
+      </gcds-ext-mws-services>
+    `);
+
+    await expect(page.locator('#empty-services')).toHaveClass('hydrated');
+    await expect(page.locator('#populated-services')).toHaveClass('hydrated');
+
+    const serviceItemsWarning = '[gcds-ext-mws-services] No direct gcds-ext-mws-services-item children were found. Add at least one service item to populate the grid.';
+    expect(warnings.filter(message => message === serviceItemsWarning)).toHaveLength(1);
+  });
 });
